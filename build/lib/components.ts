@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { getImage, WIDTHS, type ImageInfo } from './images.ts';
-import { site, links, fullAddress, rooms, faq, leisure, commonAreas, rules, destinations, animals, galleryLabels } from './site.ts';
+import { site, links, fullAddress, rooms, faq, leisure, commonAreas, rules, destinations, animals, galleryLabels, reviews, googleReviewsCount } from './site.ts';
 import { paths } from './paths.ts';
 
 const require = createRequire(import.meta.url);
@@ -164,6 +164,22 @@ async function gallery_() {
 <ul class="galeria" data-gallery>${items.join('')}</ul>`;
 }
 
+/** Avaliações do Google (texto original, sem edição) */
+async function reviews_() {
+  const star = await icon('star', 'ico ico--sm');
+  const stars = `<span class="estrelas" role="img" aria-label="5 de 5 estrelas">${star.repeat(5)}</span>`;
+  const cards = reviews
+    .map(
+      (r) => `<li class="depo" data-reveal>
+  ${stars}
+  <blockquote><p>${esc(r.text)}</p></blockquote>
+  <p class="depo__autor"><span class="depo__ini" aria-hidden="true">${esc(r.name.charAt(0))}</span><span><strong>${esc(r.name)}</strong><small>${r.guide ? 'Local Guide no Google' : 'Avaliação no Google'}, ${r.year}</small></span></p>
+</li>`,
+    )
+    .join('');
+  return `<ul class="depos">${cards}</ul>`;
+}
+
 function nap() {
   return `<address class="nap">
   <strong>${site.name}</strong><br>
@@ -194,6 +210,8 @@ const components: Record<string, Comp> = {
   strip,
   gallery: gallery_,
   nap,
+  reviews: reviews_,
+  'reviews-count': () => String(googleReviewsCount),
 };
 
 const parseAttrs = (s: string) => {

@@ -25,7 +25,7 @@
       <a class="btn btn--ipe btn--g" href="{{wa}}" target="_blank" rel="noopener" data-track="whatsapp-hero"><x-icon name="message-circle" class="ico--sm">Consultar datas</a>
       <a class="btn btn--vidro btn--g" href="#acomodacoes">Ver acomodações</a>
     </div>
-    <a class="hero__nota" href="{{review}}" target="_blank" rel="noopener"><x-icon name="star" class="ico--sm"><b>4,7</b> no Google</a>
+    <a class="hero__nota" href="#avaliacoes"><x-icon name="star" class="ico--sm"><b>4,7</b> no Google</a>
   </div>
 </section>
 
@@ -135,6 +135,26 @@
   <x-strip>
 </section>
 
+<section id="avaliacoes" class="avaliacoes secao" aria-labelledby="aval-titulo">
+  <div class="envelope">
+    <div class="avaliacoes__topo">
+      <header class="cabeca">
+        <h2 id="aval-titulo">O que dizem as famílias</h2>
+        <p>Avaliações reais de quem já se hospedou, publicadas no perfil do sítio no Google.</p>
+      </header>
+      <a class="nota-google" href="{{review}}" target="_blank" rel="noopener" data-reveal>
+        <span class="nota-google__n">4,7</span>
+        <span class="nota-google__txt"><span class="estrelas" aria-hidden="true"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star-half" class="ico--sm"></span><span><x-reviews-count> avaliações no Google</span><span class="nota-google__ver">Ver todas no Google</span></span>
+      </a>
+    </div>
+    <x-reviews>
+    <div class="avaliacoes__cta" data-reveal>
+      <p><strong>Já se hospedou com a gente?</strong> Sua avaliação ajuda outras famílias a encontrar o sítio.</p>
+      <a class="btn btn--ipe" href="{{review}}" target="_blank" rel="noopener">Avaliar no Google</a>
+    </div>
+  </div>
+</section>
+
 <section id="pinhalzinho" class="regiao secao" aria-labelledby="regiao-titulo">
   <div class="envelope">
     <header class="cabeca">
@@ -214,16 +234,5 @@
       <button class="btn btn--ipe btn--g btn--cheio" type="submit" data-track="whatsapp-formulario"><x-icon name="send" class="ico--sm">Enviar pelo WhatsApp</button>
       <p class="form__lgpd">O pedido abre no seu WhatsApp, já escrito, para você revisar e enviar. Este site não guarda seus dados. <a href="/politica-de-privacidade/">Política de privacidade</a>.</p>
     </form>
-  </div>
-</section>
-
-<section class="avaliacao" aria-labelledby="aval-titulo">
-  <div class="envelope avaliacao__in" data-reveal>
-    <p class="avaliacao__nota"><span>4,7</span><span class="avaliacao__estrelas" aria-hidden="true"><x-icon name="star"><x-icon name="star"><x-icon name="star"><x-icon name="star"><x-icon name="star-half"></span><small>no Google</small></p>
-    <div>
-      <h2 id="aval-titulo">Já se hospedou com a gente?</h2>
-      <p>Sua avaliação ajuda outras famílias a encontrar o sítio.</p>
-    </div>
-    <a class="btn btn--ipe" href="{{review}}" target="_blank" rel="noopener">Avaliar no Google</a>
   </div>
 </section>
