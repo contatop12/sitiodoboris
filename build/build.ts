@@ -14,7 +14,7 @@ import { minify } from 'html-minifier-terser';
 import { paths } from './lib/paths.ts';
 import { site, links, fullAddress, rooms, leisure, commonAreas, rules, faq, destinations, animals, galleryLabels, nav, reviews, googleReviewsCount } from './lib/site.ts';
 import { getImage, makeBrand, makeOgImage, WIDTHS } from './lib/images.ts';
-import { renderComponents, gallery, photoAlt } from './lib/components.ts';
+import { renderComponents, gallery, photoAlt, reviewPhotos } from './lib/components.ts';
 import { layout, type PageMeta, type Assets } from './lib/layout.ts';
 
 const require = createRequire(import.meta.url);
@@ -86,6 +86,11 @@ async function galleryJson() {
       return { k: p.src, c: p.category, l: galleryLabels[p.category]?.label ?? '', t: photoAlt(p.category, count[p.category]), a: im.avif, w: im.webp, s: im.largest, x: im.width, y: im.height, b: im.color };
     }),
   );
+  // Fotos das avaliações do Google vão no fim: os índices data-lb-i da /galeria/ continuam valendo
+  for (const p of reviewPhotos()) {
+    const im = await getImage(p.src, WIDTHS.gallery);
+    items.push({ k: p.src, c: p.category, l: p.label, t: p.alt, a: im.avif, w: im.webp, s: im.largest, x: im.width, y: im.height, b: im.color });
+  }
   const body = JSON.stringify(items);
   const file = `galeria.${hash(body)}.json`;
   await writeFile(join(paths.dist, 'assets', file), body);
@@ -153,7 +158,7 @@ export async function build() {
   // sitemap.xml com imagens
   const indexable = pages.filter((p) => !p.noindex).sort((a, b) => a.path.length - b.path.length);
   const imagesFor = async (p: Page) => {
-    if (p.schema === 'galeria') return gal.items.map((i) => ({ loc: i.s, title: i.t }));
+    if (p.schema === 'galeria') return gal.items.filter((i) => !i.c.startsWith('avaliacao:')).map((i) => ({ loc: i.s, title: i.t }));
     if (p.schema === 'regiao') return Promise.all(destinations.map(async (d) => ({ loc: (await getImage(d.photo, WIDTHS.small)).largest, title: d.name })));
     if (p.schema === 'home') return Promise.all([{ src: 'galeria/aerea-07.webp', t: 'Vista aérea do Sítio do Boris' }, ...rooms.map((r) => ({ src: r.photo, t: r.alt }))].map(async (x) => ({ loc: (await getImage(x.src, x.src.startsWith('quartos') ? WIDTHS.small : WIDTHS.default)).largest, title: x.t })));
     return [];
