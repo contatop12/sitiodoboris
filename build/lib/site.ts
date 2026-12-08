@@ -211,15 +211,18 @@ export const galleryLabels: Record<string, { label: string; alt: string; group: 
  * Avaliações reais do Google (perfil "SITIO DO BORIS"), copiadas sem edição em dez/2026.
  * Ano aproximado a partir da data relativa do Google. Não vão para o JSON-LD: o Google não aceita
  * marcação de avaliações vindas de outra plataforma (só exibimos no HTML, com link para o perfil).
+ * photos: fotos que a pessoa anexou à avaliação (src/assets/img/avaliacoes), abertas no lightbox.
  */
 export const googleReviewsCount = 69;
-export const reviews = [
+export type Review = { name: string; year: number; guide: boolean; photos?: string[]; text: string };
+export const reviews: Review[] = [
   {
     name: 'Sara Porto', year: 2025, guide: false,
     text: 'O sítio é perfeito! Eu e minha família alugamos com frequência já faz uns 8 anos. A vista é incrível, quartos bons, sempre muito limpa, organizada e segura, a casa é equipada com bons itens de cozinha eles sempre estão fazendo melhorias e a cada reserva que fazemos está cada vez melhor. O proprietário é super simpático e educado. O melhor lugar para passar com a família e amigos ❤️',
   },
   {
     name: 'Jether Albuquerque', year: 2023, guide: true,
+    photos: ['avaliacoes/jether-01.jpg', 'avaliacoes/jether-02.jpg', 'avaliacoes/jether-03.jpg', 'avaliacoes/jether-04.jpg'],
     text: 'Lugar maravilhoso, tudo muito limpo, ambiente familiar. Cozinha de primeira. Qualquer elogio ainda é pouco para descrever. Já estive duas vezes, é um lugar que te chama a voltar novamente. O Bóris é muito gente, te dá toda atenção, de forma que você se sente em casa.',
   },
   {
@@ -228,6 +231,7 @@ export const reviews = [
   },
   {
     name: 'Karinny Tezolin', year: 2023, guide: false,
+    photos: ['avaliacoes/karinny-01.jpg', 'avaliacoes/karinny-02.jpg', 'avaliacoes/karinny-03.jpg', 'avaliacoes/karinny-04.jpg', 'avaliacoes/karinny-05.jpg'],
     text: 'Estar neste lugar para mim é incrível. É uma mistura de aconchego, rústico, bom gosto e natureza. Tomamos café assistindo o nascer do Sol da cozinha, então não precisa mas falar nada, né?! Rsrsrs O Bóris nós faz nós sentir em casa, mesmo. É uma simpatia em pessoa. Só tenho a agradecer, por ter um lugar tão maravilhoso, para recarregar as energias 🤗',
   },
   {

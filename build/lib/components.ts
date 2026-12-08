@@ -164,20 +164,41 @@ async function gallery_() {
 <ul class="galeria" data-gallery>${items.join('')}</ul>`;
 }
 
+/** Fotos anexadas às avaliações: mesma lista do lightbox (categoria por pessoa) */
+export const reviewPhotos = () =>
+  reviews.flatMap((r) =>
+    (r.photos ?? []).map((src, i, all) => ({
+      src,
+      category: `avaliacao:${r.name}`,
+      label: `Foto de ${r.name} no Google`,
+      alt: `Foto ${i + 1} de ${all.length} da avaliação de ${r.name} no Google sobre o Sítio do Boris`,
+    })),
+  );
+
 /** Avaliações do Google (texto original, sem edição) */
 async function reviews_() {
   const star = await icon('star', 'ico ico--sm');
   const stars = `<span class="estrelas" role="img" aria-label="5 de 5 estrelas">${star.repeat(5)}</span>`;
-  const cards = reviews
-    .map(
-      (r) => `<li class="depo" data-reveal>
+  const photos = reviewPhotos();
+  const cards = await Promise.all(
+    reviews.map(async (r) => {
+      const mine = photos.filter((p) => p.category === `avaliacao:${r.name}`);
+      const thumbs = mine.length
+        ? `<ul class="depo__fotos" aria-label="Fotos de ${esc(r.name)}">${(
+            await Promise.all(
+              mine.map(async (p) => `<li><a href="${(await getImage(p.src, WIDTHS.gallery)).largest}" data-lb-src="${p.src}">${await picture(p.src, p.alt, { sizes: '(min-width: 700px) 80px, 20vw', set: 'small' })}</a></li>`),
+            )
+          ).join('')}</ul>`
+        : '';
+      return `<li class="depo" data-reveal>
   ${stars}
   <blockquote><p>${esc(r.text)}</p></blockquote>
+  ${thumbs}
   <p class="depo__autor"><span class="depo__ini" aria-hidden="true">${esc(r.name.charAt(0))}</span><span><strong>${esc(r.name)}</strong><small>${r.guide ? 'Local Guide no Google' : 'Avaliação no Google'}, ${r.year}</small></span></p>
-</li>`,
-    )
-    .join('');
-  return `<ul class="depos">${cards}</ul>`;
+</li>`;
+    }),
+  );
+  return `<ul class="depos">${cards.join('')}</ul>`;
 }
 
 function nap() {
