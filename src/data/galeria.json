@@ -1,0 +1,736 @@
+{
+  "categories": [
+    {
+      "slug": "aerea",
+      "name": "Aérea"
+    },
+    {
+      "slug": "externas",
+      "name": "Externas"
+    },
+    {
+      "slug": "entrada",
+      "name": "Entrada"
+    },
+    {
+      "slug": "sala",
+      "name": "Sala"
+    },
+    {
+      "slug": "cozinha",
+      "name": "Cozinha"
+    },
+    {
+      "slug": "piscina",
+      "name": "Piscina"
+    },
+    {
+      "slug": "churrasqueira-piscina",
+      "name": "Churrasqueira Piscina"
+    },
+    {
+      "slug": "churrasqueira-superior",
+      "name": "Churrasqueira Superior"
+    },
+    {
+      "slug": "brinquedao",
+      "name": "Brinquedão"
+    },
+    {
+      "slug": "campo",
+      "name": "Campo"
+    },
+    {
+      "slug": "cama-elastica",
+      "name": "Cama Elástica"
+    },
+    {
+      "slug": "viveiro",
+      "name": "Viveiro"
+    },
+    {
+      "slug": "hall-quartos",
+      "name": "Hall Quartos"
+    },
+    {
+      "slug": "quarto-externo",
+      "name": "Quarto Externo"
+    },
+    {
+      "slug": "quarto-interno-1",
+      "name": "Quarto Interno 1"
+    },
+    {
+      "slug": "quarto-interno-2",
+      "name": "Quarto Interno 2"
+    },
+    {
+      "slug": "suite-interna",
+      "name": "Suíte Interna"
+    },
+    {
+      "slug": "suite-externa",
+      "name": "Suíte Externa"
+    },
+    {
+      "slug": "suite-externa-master",
+      "name": "Suíte Externa Master"
+    },
+    {
+      "slug": "banheiro-interno",
+      "name": "Banheiro Interno"
+    }
+  ],
+  "photos": [
+    {
+      "src": "galeria/aerea-01.webp",
+      "category": "aerea",
+      "original": "/wp-content/uploads/2026/11/2-11-scaled-1.webp"
+    },
+    {
+      "src": "galeria/aerea-02.webp",
+      "category": "aerea",
+      "original": "/wp-content/uploads/2026/11/3-3-9-scaled-1.webp"
+    },
+    {
+      "src": "galeria/aerea-03.webp",
+      "category": "aerea",
+      "original": "/wp-content/uploads/2026/11/5-2-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/aerea-04.webp",
+      "category": "aerea",
+      "original": "/wp-content/uploads/2026/11/8-1-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/aerea-05.webp",
+      "category": "aerea",
+      "original": "/wp-content/uploads/2026/11/13-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/aerea-06.webp",
+      "category": "aerea",
+      "original": "/wp-content/uploads/2026/11/18-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/aerea-07.webp",
+      "category": "aerea",
+      "original": "/wp-content/uploads/2026/11/20-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-01.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/54-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-02.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/1-2-7-scaled-2.webp"
+    },
+    {
+      "src": "galeria/externas-03.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/2-8-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-04.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/4-7-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-05.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/5-2-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-06.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/6-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-07.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/17-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-08.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/18-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-09.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/21-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-10.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/22-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-11.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/23-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-12.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/25-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-13.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/30-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-14.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/33-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-15.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/34-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-16.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/35-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-17.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/37-scaled-1.webp"
+    },
+    {
+      "src": "galeria/externas-18.webp",
+      "category": "externas",
+      "original": "/wp-content/uploads/2026/11/42-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/entrada-01.webp",
+      "category": "entrada",
+      "original": "/wp-content/uploads/2026/11/1-2-7-scaled-1.webp"
+    },
+    {
+      "src": "galeria/entrada-02.webp",
+      "category": "entrada",
+      "original": "/wp-content/uploads/2026/11/1-Entrada-scaled-1.webp"
+    },
+    {
+      "src": "galeria/entrada-03.webp",
+      "category": "entrada",
+      "original": "/wp-content/uploads/2026/11/2-Entrada-scaled-1.webp"
+    },
+    {
+      "src": "galeria/entrada-04.webp",
+      "category": "entrada",
+      "original": "/wp-content/uploads/2026/11/4-Entrada-scaled-1.webp"
+    },
+    {
+      "src": "galeria/entrada-05.webp",
+      "category": "entrada",
+      "original": "/wp-content/uploads/2026/11/5-Entrada-scaled-1.webp"
+    },
+    {
+      "src": "galeria/entrada-06.webp",
+      "category": "entrada",
+      "original": "/wp-content/uploads/2026/11/6-Entrada-scaled-1.webp"
+    },
+    {
+      "src": "galeria/sala-01.webp",
+      "category": "sala",
+      "original": "/wp-content/uploads/2026/11/7-2-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/sala-02.webp",
+      "category": "sala",
+      "original": "/wp-content/uploads/2026/11/8-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/sala-03.webp",
+      "category": "sala",
+      "original": "/wp-content/uploads/2026/11/9-1-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/sala-04.webp",
+      "category": "sala",
+      "original": "/wp-content/uploads/2026/11/1-2-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/sala-05.webp",
+      "category": "sala",
+      "original": "/wp-content/uploads/2026/11/3-3-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/sala-06.webp",
+      "category": "sala",
+      "original": "/wp-content/uploads/2026/11/4-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/sala-07.webp",
+      "category": "sala",
+      "original": "/wp-content/uploads/2026/11/5-2-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-01.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/1-2-8-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-02.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/3-3-7-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-03.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/7-2-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-04.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/10-1-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-05.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/13-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-06.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/14-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-07.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/18-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cozinha-08.webp",
+      "category": "cozinha",
+      "original": "/wp-content/uploads/2026/11/20-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-01.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/1-2-6-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-02.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/2-7-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-03.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/3-3-6-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-04.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/4-6-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-05.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/6-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-06.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/13-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-07.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/15-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-08.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/32-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-09.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/34-scaled-1.webp"
+    },
+    {
+      "src": "galeria/piscina-10.webp",
+      "category": "piscina",
+      "original": "/wp-content/uploads/2026/11/35-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-piscina-01.webp",
+      "category": "churrasqueira-piscina",
+      "original": "/wp-content/uploads/2026/11/1-2-9-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-piscina-02.webp",
+      "category": "churrasqueira-piscina",
+      "original": "/wp-content/uploads/2026/11/2-9-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-piscina-03.webp",
+      "category": "churrasqueira-piscina",
+      "original": "/wp-content/uploads/2026/11/3-3-8-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-piscina-04.webp",
+      "category": "churrasqueira-piscina",
+      "original": "/wp-content/uploads/2026/11/4-8-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-piscina-05.webp",
+      "category": "churrasqueira-piscina",
+      "original": "/wp-content/uploads/2026/11/6-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-piscina-06.webp",
+      "category": "churrasqueira-piscina",
+      "original": "/wp-content/uploads/2026/11/9-1-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-piscina-07.webp",
+      "category": "churrasqueira-piscina",
+      "original": "/wp-content/uploads/2026/11/12-1-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-01.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/1-2-10-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-02.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/2-10-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-03.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/4-9-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-04.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/5-2-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-05.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/7-2-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-06.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/8-1-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-07.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/9-1-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-08.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/12-1-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/churrasqueira-superior-09.webp",
+      "category": "churrasqueira-superior",
+      "original": "/wp-content/uploads/2026/11/13-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/brinquedao-01.webp",
+      "category": "brinquedao",
+      "original": "/wp-content/uploads/2026/11/Brinquedao-1-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/brinquedao-02.webp",
+      "category": "brinquedao",
+      "original": "/wp-content/uploads/2026/11/Brinquedao-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/brinquedao-03.webp",
+      "category": "brinquedao",
+      "original": "/wp-content/uploads/2026/11/Brinquedao-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/brinquedao-04.webp",
+      "category": "brinquedao",
+      "original": "/wp-content/uploads/2026/11/Brinquedao-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/brinquedao-05.webp",
+      "category": "brinquedao",
+      "original": "/wp-content/uploads/2026/11/Brinquedao-6-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-01.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-8-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-02.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-11-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-03.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-12-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-04.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-13-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-05.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-06.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-07.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/campo-08.webp",
+      "category": "campo",
+      "original": "/wp-content/uploads/2026/11/Campo-7-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cama-elastica-01.webp",
+      "category": "cama-elastica",
+      "original": "/wp-content/uploads/2026/11/Cama-elastica-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cama-elastica-02.webp",
+      "category": "cama-elastica",
+      "original": "/wp-content/uploads/2026/11/Cama-elastica-2-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cama-elastica-03.webp",
+      "category": "cama-elastica",
+      "original": "/wp-content/uploads/2026/11/Cama-elastica-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cama-elastica-04.webp",
+      "category": "cama-elastica",
+      "original": "/wp-content/uploads/2026/11/Cama-elastica-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cama-elastica-05.webp",
+      "category": "cama-elastica",
+      "original": "/wp-content/uploads/2026/11/Cama-elastica-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/cama-elastica-06.webp",
+      "category": "cama-elastica",
+      "original": "/wp-content/uploads/2026/11/Cama-elastica-7-scaled-1.webp"
+    },
+    {
+      "src": "galeria/viveiro-01.webp",
+      "category": "viveiro",
+      "original": "/wp-content/uploads/2026/11/1-2-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/viveiro-02.webp",
+      "category": "viveiro",
+      "original": "/wp-content/uploads/2026/11/2-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/viveiro-03.webp",
+      "category": "viveiro",
+      "original": "/wp-content/uploads/2026/11/3-3-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/viveiro-04.webp",
+      "category": "viveiro",
+      "original": "/wp-content/uploads/2026/11/4-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/hall-quartos-01.webp",
+      "category": "hall-quartos",
+      "original": "/wp-content/uploads/2026/11/Hall-quartos-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/hall-quartos-02.webp",
+      "category": "hall-quartos",
+      "original": "/wp-content/uploads/2026/11/Hall-quartos-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-externo-01.webp",
+      "category": "quarto-externo",
+      "original": "/wp-content/uploads/2026/11/Quarto-externo-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-interno-1-01.webp",
+      "category": "quarto-interno-1",
+      "original": "/wp-content/uploads/2026/11/4-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-interno-1-02.webp",
+      "category": "quarto-interno-1",
+      "original": "/wp-content/uploads/2026/11/1-2-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-interno-1-03.webp",
+      "category": "quarto-interno-1",
+      "original": "/wp-content/uploads/2026/11/2-6-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-interno-1-04.webp",
+      "category": "quarto-interno-1",
+      "original": "/wp-content/uploads/2026/11/3-3-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-interno-2-01.webp",
+      "category": "quarto-interno-2",
+      "original": "/wp-content/uploads/2026/11/2-5-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-interno-2-02.webp",
+      "category": "quarto-interno-2",
+      "original": "/wp-content/uploads/2026/11/3-3-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/quarto-interno-2-03.webp",
+      "category": "quarto-interno-2",
+      "original": "/wp-content/uploads/2026/11/4-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-interna-01.webp",
+      "category": "suite-interna",
+      "original": "/wp-content/uploads/2026/11/7-2-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-interna-02.webp",
+      "category": "suite-interna",
+      "original": "/wp-content/uploads/2026/11/1-2-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-interna-03.webp",
+      "category": "suite-interna",
+      "original": "/wp-content/uploads/2026/11/2-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-interna-04.webp",
+      "category": "suite-interna",
+      "original": "/wp-content/uploads/2026/11/3-3-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-interna-05.webp",
+      "category": "suite-interna",
+      "original": "/wp-content/uploads/2026/11/5-2-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-interna-06.webp",
+      "category": "suite-interna",
+      "original": "/wp-content/uploads/2026/11/6-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-01.webp",
+      "category": "suite-externa",
+      "original": "/wp-content/uploads/2026/11/3-3-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-02.webp",
+      "category": "suite-externa",
+      "original": "/wp-content/uploads/2026/11/4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-03.webp",
+      "category": "suite-externa",
+      "original": "/wp-content/uploads/2026/11/5-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-04.webp",
+      "category": "suite-externa",
+      "original": "/wp-content/uploads/2026/11/1-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-05.webp",
+      "category": "suite-externa",
+      "original": "/wp-content/uploads/2026/11/2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-01.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/2-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-02.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/3-4-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-03.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/6-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-04.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/7-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-05.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/9-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-06.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/10-1-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-07.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/14-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-08.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/15-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-09.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/20-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-10.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/29-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-11.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/36-scaled-1.webp"
+    },
+    {
+      "src": "galeria/suite-externa-master-12.webp",
+      "category": "suite-externa-master",
+      "original": "/wp-content/uploads/2026/11/42-scaled-1.webp"
+    },
+    {
+      "src": "galeria/banheiro-interno-01.webp",
+      "category": "banheiro-interno",
+      "original": "/wp-content/uploads/2026/11/Banheiro-interno-2-scaled-1.webp"
+    },
+    {
+      "src": "galeria/banheiro-interno-02.webp",
+      "category": "banheiro-interno",
+      "original": "/wp-content/uploads/2026/11/Banheiro-interno-1-scaled-1.webp"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# URLs do WordPress antigo → páginas novas (301)
+/home /  301
+/home/ /  301
+/2020/* /  301
+/category/* /  301
+/author/* /  301
+/feed /  301
+/feed/ /  301
+/comments/feed/ /  301
+/wp-content/uploads/* /galeria/  301
+/sitemap_index.xml /sitemap.xml  301
+/wp-sitemap.xml /sitemap.xml  301
+/page-sitemap.xml /sitemap.xml  301
+/post-sitemap.xml /sitemap.xml  301
+/category-sitemap.xml /sitemap.xml  301
+/author-sitemap.xml /sitemap.xml  301
+/galeria-de-fotos/ /galeria/  301
+/fotos/ /galeria/  301
+/contato/ /#contato  301
+/acomodacoes/ /#acomodacoes  301

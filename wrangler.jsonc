@@ -1,0 +1,29 @@
+/**
+ * Cloudflare Workers — site 100% estático (Workers Static Assets, sem código de Worker).
+ * Requisições a arquivos estáticos não são cobradas e não contam no limite do plano grátis.
+ *
+ * Publicar:  npm run deploy   (roda `npm run build` → ./dist e envia)
+ * Testar:    npm run cf:dev   (runtime da Cloudflare em http://localhost:8787, com _headers e _redirects)
+ * Workers Builds (GitHub): comando de implantação `npx wrangler deploy`; o build roda sozinho.
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sitiodoboris",
+  "compatibility_date": "2026-11-04",
+
+  // Executado automaticamente antes de `wrangler deploy`, `versions upload` e `dev`
+  "build": { "command": "npm run build" },
+
+  "assets": {
+    "directory": "./dist",
+    // /galeria → /galeria/ (as páginas são pasta/index.html)
+    "html_handling": "auto-trailing-slash",
+    // URL inexistente → dist/404.html com status 404
+    "not_found_handling": "404-page"
+  },
+
+  // URL de teste <nome>.<subdominio>.workers.dev (com X-Robots-Tag: noindex via _headers).
+  // Domínio próprio: ver "Apontar o domínio" no README.
+  "workers_dev": true,
+  "preview_urls": true
+}
