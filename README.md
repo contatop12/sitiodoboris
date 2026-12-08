@@ -75,16 +75,15 @@ URLs antigas do WordPress (`/2020/...`, `/category/...`, `/author/...`, sitemaps
 - WhatsApp com mensagem pronta em todos os CTAs; formulário de orçamento que valida datas e o limite de 14 pessoas, monta a mensagem e registra o pedido (`POST /api/lead` no Worker `worker/index.ts` → webhook do n8n → planilha; secret `LEAD_WEBHOOK_URL`, com `wrangler secret put`). O restante do site continua 100% estático.
 - Eventos `contato_whatsapp` / `orcamento_whatsapp` vão para o `dataLayer` se um GTM for instalado.
 
-## Apontar o domínio
+## Domínio
 
-O Worker publica em `https://sitiodoboris.<conta>.workers.dev`. Para servir em `sitiodoboris.com.br`, a zona precisa estar na
-mesma conta Cloudflare; então adicione em `wrangler.jsonc`:
-
-```jsonc
-"routes": [{ "pattern": "sitiodoboris.com.br", "custom_domain": true }, { "pattern": "www.sitiodoboris.com.br", "custom_domain": true }]
-```
-
-e rode `npm run deploy`. (Se existir um registro A/CNAME antigo para o domínio, ele precisa ser removido antes.)
+- `sitiodoboris.com.br` é domínio personalizado do Worker `sitiodoboris` (`routes` em `wrangler.jsonc`; o deploy cria o registro DNS).
+- `www.sitiodoboris.com.br` aponta para o Worker `sitiodoboris-www` (`wrangler.www.jsonc` + `worker/www.ts`), que só redireciona 301
+  para o domínio sem www. Publicar com `npm run deploy:www` (só quando mudar).
+- E-mail continua na hospedagem antiga (MX `_dc-mx…`, `mail.` e `webmail.` → 2.24.68.90); esses registros não são do site.
+  Por isso o HSTS não usa `includeSubDomains` (o webmail não tem HTTPS válido).
+- Voltar ao WordPress (emergência): remover os domínios personalizados no painel do Worker e recriar no DNS
+  `A sitiodoboris.com.br 2.24.68.90` (proxy ligado) e `A www 2.24.68.90`.
 
 ---
 Desenvolvido por [P12 Digital](https://p12digital.com.br/).

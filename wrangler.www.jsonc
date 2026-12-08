@@ -1,0 +1,13 @@
+/**
+ * Worker só de redirecionamento: www.sitiodoboris.com.br → sitiodoboris.com.br (301).
+ * Publicar: npm run deploy:www
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sitiodoboris-www",
+  "compatibility_date": "2026-11-04",
+  "main": "./worker/www.ts",
+  "routes": [{ "pattern": "www.sitiodoboris.com.br", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
