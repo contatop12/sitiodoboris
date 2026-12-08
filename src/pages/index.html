@@ -25,25 +25,14 @@
       <a class="btn btn--ipe btn--g" href="{{wa}}" target="_blank" rel="noopener" data-track="whatsapp-hero"><x-icon name="message-circle" class="ico--sm">Consultar datas</a>
       <a class="btn btn--vidro btn--g" href="#acomodacoes">Ver acomodações</a>
     </div>
-    <a class="hero__nota" href="#avaliacoes"><x-icon name="star" class="ico--sm"><b>4,7</b> no Google</a>
+    <a class="hero__nota" href="#avaliacoes"><x-icon name="star" class="ico--sm"><b>{{rating}}</b> no Google</a>
   </div>
 </section>
 
 <section class="rota" aria-labelledby="rota-titulo" data-route>
   <div class="envelope">
     <h2 id="rota-titulo" class="sr">O sítio em números</h2>
-    <div class="rota__mapa">
-      <svg class="rota__svg" viewBox="0 0 1200 150" aria-hidden="true" focusable="false">
-        <path class="rota__estrada" d="M20 112 C 170 112 210 40 360 52 S 560 132 700 104 S 900 20 1040 44 S 1150 96 1180 88"/>
-        <path class="rota__faixa" d="M20 112 C 170 112 210 40 360 52 S 560 132 700 104 S 900 20 1040 44 S 1150 96 1180 88"/>
-        <path class="rota__feito" data-route-path pathLength="1" d="M20 112 C 170 112 210 40 360 52 S 560 132 700 104 S 900 20 1040 44 S 1150 96 1180 88"/>
-        <g class="rota__carro" data-route-car><circle r="15"/><path d="M-8 3h16M-6 3l2-6h8l2 6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <circle class="rota__pino" cx="20" cy="112" r="7"/>
-        <circle class="rota__pino rota__pino--fim" cx="1180" cy="88" r="9"/>
-      </svg>
-      <p class="rota__ponta rota__ponta--ini">São Paulo</p>
-      <p class="rota__ponta rota__ponta--fim">Sítio do Boris</p>
-    </div>
+    <x-route-map>
     <ul class="placas">
       <li class="placa" data-reveal><span class="placa__n">113 km</span><span class="placa__t">de São Paulo, cerca de 1h20 de estrada</span></li>
       <li class="placa" data-reveal><span class="placa__n">3.200 m²</span><span class="placa__t">de área verde com vista panorâmica</span></li>
@@ -139,18 +128,18 @@
   <div class="envelope">
     <div class="avaliacoes__topo">
       <header class="cabeca">
-        <h2 id="aval-titulo">O que dizem as famílias</h2>
-        <p>Avaliações reais de quem já se hospedou, publicadas no perfil do sítio no Google.</p>
+        <h2 id="aval-titulo">Quem já ficou no Sítio do Boris</h2>
+        <p>Relatos e fotos de famílias que passaram por aqui.</p>
       </header>
-      <a class="nota-google" href="{{review}}" target="_blank" rel="noopener" data-reveal>
-        <span class="nota-google__n">4,7</span>
-        <span class="nota-google__txt"><span class="estrelas" aria-hidden="true"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star-half" class="ico--sm"></span><span><x-reviews-count> avaliações no Google</span><span class="nota-google__ver">Ver todas no Google</span></span>
-      </a>
+      <p class="nota-google" data-reveal>
+        <span class="estrelas" aria-hidden="true"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star" class="ico--sm"><x-icon name="star-half" class="ico--sm"></span>
+        <span><b>{{rating}}</b> no Google · {{reviews-count}} avaliações</span>
+      </p>
     </div>
     <x-reviews>
-    <div class="avaliacoes__cta" data-reveal>
-      <p><strong>Já se hospedou com a gente?</strong> Sua avaliação ajuda outras famílias a encontrar o sítio.</p>
-      <a class="btn btn--ipe" href="{{review}}" target="_blank" rel="noopener">Avaliar no Google</a>
+    <div class="avaliacoes__acoes" data-reveal>
+      <a class="btn btn--ipe btn--g" href="{{wa}}" target="_blank" rel="noopener" data-track="whatsapp-avaliacoes"><x-icon name="message-circle" class="ico--sm">Consultar datas</a>
+      <a class="link" href="{{reviews-url}}" target="_blank" rel="noopener">Ler todas as avaliações no Google</a>
     </div>
   </div>
 </section>
@@ -244,3 +233,10 @@
     </form>
   </div>
 </section>
+
+<aside class="convite" aria-label="Avalie o Sítio do Boris no Google">
+  <div class="envelope convite__in" data-reveal>
+    <p><strong>Já se hospedou com a gente?</strong> Sua avaliação ajuda outras famílias a encontrar o sítio.</p>
+    <a class="btn btn--ipe" href="{{review}}" target="_blank" rel="noopener" data-track="avaliar-google">Avaliar no Google</a>
+  </div>
+</aside>
