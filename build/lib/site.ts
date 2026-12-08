@@ -206,3 +206,36 @@ export const galleryLabels: Record<string, { label: string; alt: string; group: 
   'suite-externa-master': { label: 'Suíte Master', alt: 'Suíte Master externa com banheiro e jardim de inverno', group: 'Quartos' },
   'banheiro-interno': { label: 'Banheiro', alt: 'Banheiro interno do Sítio do Boris', group: 'Casa' },
 };
+
+/**
+ * Avaliações reais do Google (perfil "SITIO DO BORIS"), copiadas sem edição em dez/2026.
+ * Ano aproximado a partir da data relativa do Google. Não vão para o JSON-LD: o Google não aceita
+ * marcação de avaliações vindas de outra plataforma (só exibimos no HTML, com link para o perfil).
+ */
+export const googleReviewsCount = 69;
+export const reviews = [
+  {
+    name: 'Sara Porto', year: 2025, guide: false,
+    text: 'O sítio é perfeito! Eu e minha família alugamos com frequência já faz uns 8 anos. A vista é incrível, quartos bons, sempre muito limpa, organizada e segura, a casa é equipada com bons itens de cozinha eles sempre estão fazendo melhorias e a cada reserva que fazemos está cada vez melhor. O proprietário é super simpático e educado. O melhor lugar para passar com a família e amigos ❤️',
+  },
+  {
+    name: 'Jether Albuquerque', year: 2023, guide: true,
+    text: 'Lugar maravilhoso, tudo muito limpo, ambiente familiar. Cozinha de primeira. Qualquer elogio ainda é pouco para descrever. Já estive duas vezes, é um lugar que te chama a voltar novamente. O Bóris é muito gente, te dá toda atenção, de forma que você se sente em casa.',
+  },
+  {
+    name: 'Fabiana Giovanetti', year: 2024, guide: false,
+    text: 'Local ótimo, casa super bonita e arrumada! Tudo estava bem limpo quando chegamos! Anfitrião super atencioso, nos deu dicas de onde comprar coisas na região e tirou todas as nossas dúvidas durante a estadia! Já estou com a volta confirmada rsrs! Super indico.',
+  },
+  {
+    name: 'Karinny Tezolin', year: 2023, guide: false,
+    text: 'Estar neste lugar para mim é incrível. É uma mistura de aconchego, rústico, bom gosto e natureza. Tomamos café assistindo o nascer do Sol da cozinha, então não precisa mas falar nada, né?! Rsrsrs O Bóris nós faz nós sentir em casa, mesmo. É uma simpatia em pessoa. Só tenho a agradecer, por ter um lugar tão maravilhoso, para recarregar as energias 🤗',
+  },
+  {
+    name: 'Cici Gi', year: 2021, guide: false,
+    text: 'Lugar maravilhoso, super aconchegante com riqueza de detalhes e decoração para todos se sentirem em casa. Bem estruturada com todos os acessórios necessários de cozinha . Super recomendo... já pensando nas próximas estadias 🥰',
+  },
+  {
+    name: 'Claudia Luciano', year: 2021, guide: false,
+    text: 'Excelente sítio. Vista maravilhosa e muito espaço além de ser bem equipado. O Sr Boris é muito simpático e prestativo.',
+  },
+];

@@ -12,7 +12,7 @@ import { bundleAsync, browserslistToTargets } from 'lightningcss';
 import * as esbuild from 'esbuild';
 import { minify } from 'html-minifier-terser';
 import { paths } from './lib/paths.ts';
-import { site, links, fullAddress, rooms, leisure, commonAreas, rules, faq, destinations, animals, galleryLabels, nav } from './lib/site.ts';
+import { site, links, fullAddress, rooms, leisure, commonAreas, rules, faq, destinations, animals, galleryLabels, nav, reviews, googleReviewsCount } from './lib/site.ts';
 import { getImage, makeBrand, makeOgImage, WIDTHS } from './lib/images.ts';
 import { renderComponents, gallery, photoAlt } from './lib/components.ts';
 import { layout, type PageMeta, type Assets } from './lib/layout.ts';
@@ -190,7 +190,7 @@ export async function build() {
     `Quartos: ${rooms.length} (3 suítes e 3 quartos)`,
     `Contato e reservas: ${site.host}, WhatsApp ${site.phone.display} (${links.wa()})`,
     `Instagram: ${site.instagram}`,
-    `Avaliação no Google: ${site.googleRating} de 5`,
+    `Avaliação no Google: ${site.googleRating} de 5 (${googleReviewsCount} avaliações): ${site.googleReview}`,
   ];
   await writeFile(
     join(paths.dist, 'llms.txt'),
@@ -205,6 +205,7 @@ export async function build() {
     `## Lazer\n\n${leisure.map((a) => `- ${a.label}`).join('\n')}\n\nNo viveiro: ${animals.join(', ')}.`,
     `## Antes de reservar (regras da casa)\n\n${rules.map((r) => `- ${r.title}: ${r.text}`).join('\n')}`,
     `## Perguntas frequentes\n\n${faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}`,
+    `## O que dizem os hóspedes (avaliações no Google)\n\n${reviews.map((r) => `> ${r.text}\n> — ${r.name}, ${r.year}`).join('\n\n')}`,
     `## Passeios perto do sítio\n\n${destinations.map((d) => `- ${d.name} (${d.km} km): ${d.short}`).join('\n')}`,
     `## Navegação do site\n\n${nav.map((n) => `- ${n.label}: ${site.url}${n.href}`).join('\n')}`,
   ].join('\n\n');
