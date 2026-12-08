@@ -72,7 +72,7 @@ URLs antigas do WordPress (`/2020/...`, `/category/...`, `/author/...`, sitemaps
 - Tudo respeita `prefers-reduced-motion`.
 
 **Conversão**
-- WhatsApp com mensagem pronta em todos os CTAs; formulário de orçamento que valida datas e o limite de 14 pessoas e monta a mensagem.
+- WhatsApp com mensagem pronta em todos os CTAs; formulário de orçamento que valida datas e o limite de 14 pessoas, monta a mensagem e registra o pedido (`POST /api/lead` no Worker `worker/index.ts` → webhook do n8n → planilha; secret `LEAD_WEBHOOK_URL`, com `wrangler secret put`). O restante do site continua 100% estático.
 - Eventos `contato_whatsapp` / `orcamento_whatsapp` vão para o `dataLayer` se um GTM for instalado.
 
 ## Apontar o domínio

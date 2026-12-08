@@ -210,6 +210,14 @@
         <label for="f-nome">Seu nome</label>
         <input id="f-nome" name="nome" autocomplete="name" required>
       </div>
+      <div class="campo">
+        <label for="f-tel">Seu WhatsApp (com DDD)</label>
+        <input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" required>
+      </div>
+      <div class="sr" aria-hidden="true">
+        <label for="f-site">Não preencha este campo</label>
+        <input id="f-site" name="website" tabindex="-1" autocomplete="off">
+      </div>
       <div class="campo campo--meio">
         <label for="f-entrada">Entrada</label>
         <input id="f-entrada" name="entrada" type="date" required>
@@ -232,7 +240,7 @@
       </div>
       <p class="form__erro" role="alert" data-form-error hidden></p>
       <button class="btn btn--ipe btn--g btn--cheio" type="submit" data-track="whatsapp-formulario"><x-icon name="send" class="ico--sm">Enviar pelo WhatsApp</button>
-      <p class="form__lgpd">O pedido abre no seu WhatsApp, já escrito, para você revisar e enviar. Este site não guarda seus dados. <a href="/politica-de-privacidade/">Política de privacidade</a>.</p>
+      <p class="form__lgpd">O pedido abre no seu WhatsApp, já escrito, para você revisar e enviar. Seu nome, WhatsApp e os dados do pedido também são enviados à equipe do sítio, que os guarda só para responder a este pedido (LGPD). <a href="/politica-de-privacidade/">Política de privacidade</a>.</p>
     </form>
   </div>
 </section>

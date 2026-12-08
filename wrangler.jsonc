@@ -1,5 +1,5 @@
 /**
- * Cloudflare Workers — site 100% estático (Workers Static Assets, sem código de Worker).
+ * Cloudflare Workers — site estático (Workers Static Assets) + Worker mínimo só para POST /api/lead (worker/index.ts).
  * Requisições a arquivos estáticos não são cobradas e não contam no limite do plano grátis.
  *
  * Publicar:  npm run deploy   (roda `npm run build` → ./dist e envia)
@@ -11,11 +11,16 @@
   "name": "sitiodoboris",
   "compatibility_date": "2026-11-04",
 
+  // Worker só para POST /api/lead; o resto vai direto aos arquivos estáticos (com _headers/_redirects)
+  "main": "./worker/index.ts",
+
   // Executado automaticamente antes de `wrangler deploy`, `versions upload` e `dev`
   "build": { "command": "npm run build" },
 
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // /galeria → /galeria/ (as páginas são pasta/index.html)
     "html_handling": "auto-trailing-slash",
     // URL inexistente → dist/404.html com status 404

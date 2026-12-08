@@ -1,4 +1,6 @@
-/** Formulário de orçamento → mensagem pronta no WhatsApp (nada é enviado ao servidor). */
+import { getAttribution } from './attribution.ts';
+
+/** Formulário de orçamento → registra o pedido (POST /api/lead) e abre a mensagem pronta no WhatsApp. */
 const WA = '5511992127031';
 const fmt = (d: string) => (d ? d.split('-').reverse().join('/') : '');
 
@@ -33,7 +35,9 @@ export function waForm() {
     const sai = f('saida').value;
     const ad = Number(f('adultos').value || 0);
     const cr = Number(f('criancas').value || 0);
+    const tel = f('telefone').value.trim();
     if (!nome) return fail('Escreva seu nome para o anfitrião saber com quem fala.', f('nome'));
+    if (tel.replace(/D/g, '').length < 10) return fail('Informe seu WhatsApp com DDD, para o anfitrião responder.', f('telefone'));
     if (!ent) return fail('Escolha a data de entrada.', f('entrada'));
     if (!sai || sai <= ent) return fail('A data de saída precisa ser depois da entrada.', f('saida'));
     if (ad < 1) return fail('Informe pelo menos 1 adulto.', f('adultos'));
@@ -48,6 +52,17 @@ export function waForm() {
       `• Pessoas: ${ad} ${ad === 1 ? 'adulto' : 'adultos'}${cr ? ` e ${cr} ${cr === 1 ? 'criança' : 'crianças'}` : ''}`,
       msg ? `• Observações: ${msg}` : '',
     ].filter(Boolean).join('\n');
+    const at = getAttribution();
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        formulario: 'orcamento', nome, telefone: tel, website: f('website').value,
+        campos: { Entrada: fmt(ent), Saída: fmt(sai), Noites: String(noites), Adultos: String(ad), Crianças: String(cr), Mensagem: msg },
+        pagina: location.pathname, landing: at.landing, referrer: at.referrer, utm: at.utm,
+      }),
+    }).catch(() => {});
     const w = window as unknown as { dataLayer?: unknown[] };
     w.dataLayer?.push({ event: 'orcamento_whatsapp', noites, pessoas: ad + cr });
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');

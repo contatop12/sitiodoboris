@@ -13,5 +13,5 @@
     "isolatedModules": true,
     "types": ["node"]
   },
-  "include": ["build/**/*.ts", "src/ts/**/*.ts"]
+  "include": ["build/**/*.ts", "src/ts/**/*.ts", "worker/**/*.ts"]
 }
