@@ -38,7 +38,7 @@ Marcadores: `{{wa}}`, `{{wa:mensagem pronta}}`, `{{phone}}`, `{{maps}}`, `{{waze
 
 | URL | Conteúdo |
 |---|---|
-| `/` | Hero, rota São Paulo → sítio (113 km), sobre, acomodações (fotos de cada quarto em lightbox), lazer, faixa de fotos, região, regras, FAQ, orçamento pelo WhatsApp, avaliação |
+| `/` | Hero, mapa "Como chegar" com o carro da família + números do sítio, sobre, acomodações (fotos de cada quarto em lightbox), lazer, faixa de fotos, relatos do Google com fotos de hóspedes (`#avaliacoes`), região, regras, FAQ, orçamento pelo WhatsApp, convite para avaliar |
 | `/galeria/` | 130 fotos em 20 ambientes, filtros (com `#ambiente` na URL) e lightbox com teclado e gesto |
 | `/pinhalzinho/` | Guia da região com distâncias e rota a partir do sítio |
 | `/politica-de-privacidade/` | LGPD |
@@ -67,7 +67,7 @@ URLs antigas do WordPress (`/2020/...`, `/category/...`, `/author/...`, sitemaps
 - O domínio de teste `*.workers.dev` responde com `X-Robots-Tag: noindex` para não competir com o domínio oficial.
 
 **Animações e interações**
-- Entrada do título palavra por palavra; foto do hero com parallax; rota São Paulo → sítio desenhada conforme a rolagem;
+- Entrada do título palavra por palavra; foto do hero com parallax; carro da família percorrendo o mapa São Paulo → sítio conforme a rolagem (volta ao subir; parado no destino com movimento reduzido ou sem JS);
   blocos entram ao rolar; faixa de fotos com arrasto; lightbox; FAQ com animação; cabeçalho que some ao descer e volta ao subir.
 - Tudo respeita `prefers-reduced-motion`.
 
@@ -88,3 +88,9 @@ e rode `npm run deploy`. (Se existir um registro A/CNAME antigo para o domínio,
 
 ---
 Desenvolvido por [P12 Digital](https://p12digital.com.br/).
+
+## Avaliações e mapa
+
+- Nota, total e links do perfil no Google: `build/lib/site.ts` → `google` (fonte única do selo do hero, da seção `#avaliacoes` e do llms.txt).
+- Relatos: `build/lib/site.ts` → `reviews` (texto original, trecho exibido e fotos da própria pessoa em `src/assets/img/avaliacoes/`).
+- Mapa "Como chegar": `build/lib/components.ts` → `ROUTE_LAYOUTS` (desenho largo e vertical) e `src/ts/modules/ui.ts` → `route()`.

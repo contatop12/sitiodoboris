@@ -3,14 +3,15 @@
  *   <x-img src alt sizes [class] [eager] [set=gallery|small]>   <picture> AVIF/WebP responsivo
  *   <x-icon name [class]>                                          ícone Lucide em SVG inline
  *   <x-rooms> <x-faq> <x-leisure> <x-areas> <x-rules> <x-destinations [full]>
- *   <x-strip> <x-gallery> <x-nap>
+ *   <x-strip> <x-gallery> <x-nap> <x-reviews> <x-route-map>
  *   {{wa}} {{wa:mensagem}} {{phone}} {{maps}} {{waze}} {{address}} {{year}} {{route:Destino}}
+ *   {{rating}} {{reviews-count}} {{reviews-url}} {{review}} (perfil no Google, ver site.ts → google)
  */
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { getImage, WIDTHS, type ImageInfo } from './images.ts';
-import { site, links, fullAddress, rooms, faq, leisure, commonAreas, rules, destinations, animals, galleryLabels, reviews, googleReviewsCount } from './site.ts';
+import { site, links, fullAddress, rooms, faq, leisure, commonAreas, rules, destinations, animals, galleryLabels, reviews, google } from './site.ts';
 import { paths } from './paths.ts';
 
 const require = createRequire(import.meta.url);
@@ -164,41 +165,169 @@ async function gallery_() {
 <ul class="galeria" data-gallery>${items.join('')}</ul>`;
 }
 
-/** Fotos anexadas às avaliações: mesma lista do lightbox (categoria por pessoa) */
+/** Fotos publicadas pelos hóspedes nas avaliações: entram no JSON do lightbox, uma categoria por pessoa */
 export const reviewPhotos = () =>
-  reviews.flatMap((r) =>
-    (r.photos ?? []).map((src, i, all) => ({
-      src,
-      category: `avaliacao:${r.name}`,
-      label: `Foto de ${r.name} no Google`,
-      alt: `Foto ${i + 1} de ${all.length} da avaliação de ${r.name} no Google sobre o Sítio do Boris`,
-    })),
-  );
+  reviews.flatMap((r) => r.photos.map((p) => ({ src: p.src, category: `avaliacao:${r.name}`, label: `Foto de ${r.name} no Google`, alt: p.alt })));
 
-/** Avaliações do Google (texto original, sem edição) */
+/** Relatos do Google: trecho fiel ao original, fotos da própria pessoa (abrem no lightbox) e crédito */
 async function reviews_() {
   const star = await icon('star', 'ico ico--sm');
-  const stars = `<span class="estrelas" role="img" aria-label="5 de 5 estrelas">${star.repeat(5)}</span>`;
-  const photos = reviewPhotos();
+  const quote = await icon('quote', 'relato__aspas');
   const cards = await Promise.all(
     reviews.map(async (r) => {
-      const mine = photos.filter((p) => p.category === `avaliacao:${r.name}`);
-      const thumbs = mine.length
-        ? `<ul class="depo__fotos" aria-label="Fotos de ${esc(r.name)}">${(
-            await Promise.all(
-              mine.map(async (p) => `<li><a href="${(await getImage(p.src, WIDTHS.gallery)).largest}" data-lb-src="${p.src}">${await picture(p.src, p.alt, { sizes: '(min-width: 700px) 80px, 20vw', set: 'small' })}</a></li>`),
-            )
-          ).join('')}</ul>`
-        : '';
-      return `<li class="depo" data-reveal>
-  ${stars}
-  <blockquote><p>${esc(r.text)}</p></blockquote>
-  ${thumbs}
-  <p class="depo__autor"><span class="depo__ini" aria-hidden="true">${esc(r.name.charAt(0))}</span><span><strong>${esc(r.name)}</strong><small>${r.guide ? 'Local Guide no Google' : 'Avaliação no Google'}, ${r.year}</small></span></p>
+      const stars = `<span class="estrelas" role="img" aria-label="Nota ${r.stars} de 5">${star.repeat(r.stars)}</span>`;
+      let media = '';
+      if (r.photos.length) {
+        // Celular: mosaico (primeira foto grande); desktop: faixa de 3 quadradas. O restante abre no lightbox ("+N")
+        const shown = r.photos.slice(0, 3);
+        const rest = r.photos.length - shown.length;
+        const tiles = await Promise.all(
+          shown.map(async (p, i) => {
+            const big = i === 0;
+            const more = i === shown.length - 1 && rest > 0;
+            const href = (await getImage(p.src, WIDTHS.gallery)).largest;
+            const img = await picture(p.src, p.alt, { sizes: big ? '(min-width: 900px) 130px, 62vw' : '(min-width: 900px) 130px, 31vw', set: big ? 'gallery' : 'small' });
+            return `<a href="${href}" data-lb-src="${p.src}"${more ? ` aria-label="${esc(p.alt)}. Ver mais ${rest} foto${rest > 1 ? 's' : ''}"` : ''}>${img}${more ? `<span class="relato__mais" aria-hidden="true">+${rest}</span>` : ''}</a>`;
+          }),
+        );
+        media = `<div class="relato__fotos" role="group" aria-label="Fotos publicadas por ${esc(r.name)}">${tiles.join('')}</div>
+  <p class="relato__credito">Fotos: ${esc(r.name)}, no Google</p>`;
+      }
+      return `<li class="relato${media ? ' relato--fotos' : ''}" data-reveal>
+  ${media}
+  <div class="relato__corpo">
+    ${media ? '' : quote}${stars}
+    <blockquote><p>${esc(r.excerpt)}</p></blockquote>
+    <p class="relato__autor"><span class="relato__ini" aria-hidden="true">${esc(r.name.charAt(0))}</span><span><strong>${esc(r.name)}</strong><small>Avaliação no Google</small></span></p>
+  </div>
 </li>`;
     }),
   );
-  return `<ul class="depos">${cards.join('')}</ul>`;
+  return `<ul class="relatos">${cards.join('')}</ul>`;
+}
+
+// ── Mapa "Como chegar" (rota ilustrada, sem escala) ──────────────────
+// O SVG sai pronto do build, com o trajeto completo e o carro no destino: funciona sem JavaScript
+// e com movimento reduzido. O ui.ts → route() leva o carro pelo caminho conforme a rolagem.
+const ROUTE_NAMES = ['São Paulo', 'Mairiporã', 'Atibaia', 'Bragança Paulista', 'Sítio do Boris'];
+const ROUTE_ROADS = ['BR-381 · Fernão Dias', 'SP-008 · Capitão Barduíno'];
+const ROUTE_DEST = ['Pinhalzinho · km 117', 'Bairro da Cachoeirinha'];
+type RouteLayout = {
+  cls: string;
+  w: number;
+  h: number;
+  /** início do recorte vertical (corta o céu vazio acima da estrada) */
+  y0: number;
+  path: string;
+  /** [x, y do marcador, x, y do rótulo] */
+  stops: [number, number, number, number][];
+  /** [centro x, topo y, largura] */
+  badges: [number, number, number][];
+  dest: [number, number, number];
+  anchor: 'middle' | 'start';
+  car: number;
+  tilt: boolean;
+  contours: string[];
+};
+const ROUTE_LAYOUTS: RouteLayout[] = [
+  {
+    cls: 'largo',
+    w: 1200,
+    h: 330,
+    y0: 72,
+    path: 'M75 218 C146 218 197 174 263 174 S385 228 480 228 S612 164 713 164 S935 204 1097 204',
+    stops: [[75, 218, 75, 254], [263, 174, 263, 207], [480, 228, 480, 263], [713, 164, 713, 197], [1097, 204, 1097, 238]],
+    badges: [[176, 276, 206], [860, 238, 250]],
+    dest: [1097, 263, 22],
+    anchor: 'middle',
+    car: 1.14,
+    tilt: true,
+    contours: Array.from({ length: 6 }, (_, i) => {
+      const s = i * 13;
+      return `M0 ${185 + s} C180 ${97 + s} 294 ${101 + s} 440 ${172 + s} S735 ${257 + s} 890 ${148 + s} S1080 ${83 + s} 1200 ${118 + s}`;
+    }),
+  },
+  {
+    cls: 'estreito',
+    w: 385,
+    h: 410,
+    y0: 0,
+    path: 'M75 77 C75 106 131 107 131 143 S75 186 75 217 S131 242 131 273 S75 314 75 345',
+    stops: [[75, 77, 133, 82], [131, 143, 189, 148], [75, 217, 133, 222], [131, 273, 189, 278], [75, 345, 133, 350]],
+    badges: [[240, 176, 184], [252, 298, 224]],
+    dest: [133, 373, 20],
+    anchor: 'start',
+    car: 0.83,
+    tilt: false,
+    contours: Array.from({ length: 8 }, (_, i) => {
+      const s = i * 38;
+      return `M0 ${40 + s} Q90 ${116 + s} 232 ${54 + s} T385 ${67 + s}`;
+    }),
+  },
+];
+
+/** Carro da família, de perfil, virado para a direita (origem no ponto da estrada) */
+function familyCar(l: RouteLayout) {
+  const [x, y] = l.stops[l.stops.length - 1];
+  const wheel = (cx: number) =>
+    `<g transform="translate(${cx} -6)"><circle r="9" fill="#132821"/><g data-roda><circle r="3.6" fill="#d9dec8"/><path d="M-6.4 0h12.8M0-6.4v12.8" stroke="#d9dec8" stroke-width="1.5" stroke-linecap="round"/></g></g>`;
+  return `<g class="carro" data-car data-scale="${l.car}" transform="translate(${x} ${y - 4}) scale(${l.car})">
+  <ellipse cx="0" cy="3" rx="49" ry="7" fill="#0f2219" opacity=".5"/>
+  <path d="M-22-48h46" stroke="#173329" stroke-width="3" stroke-linecap="round"/>
+  <rect x="-15" y="-59" width="30" height="11" rx="4" fill="#d98655" stroke="#173329" stroke-width="2"/>
+  <path d="M-8-58v9m16-9v9" stroke="#f6cb98" stroke-width="2"/>
+  <path d="M-47-6v-11q0-7 8-9l8-14q4-7 14-7h26q10 0 16 6l13 15 7 3q5 2 5 8v9z" fill="#f2b632" stroke="#132c23" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-36-23l10-16q2-3 8-3h27q8 0 13 6l9 13z" fill="#24463a"/>
+  <path d="M-24-24q1-6 7-6t7 6" fill="#e07a5f"/><circle cx="-17" cy="-31.5" r="4.3" fill="#f2c99e"/><path d="M-21.5-32.5q1-6 7-4l2 3z" fill="#7a4a2c"/>
+  <path d="M-7-24q1-9 8-9t9 9" fill="#ead49d"/><circle cx="1" cy="-35" r="5.5" fill="#bc805c"/><path d="M-5-36q2-8 9-5l3 4z" fill="#302620"/>
+  <path d="M9-24q0-10 9-10 7 0 10 10" fill="#80a992"/><circle cx="17" cy="-36" r="6" fill="#f2c99e"/><path d="M11-37q1-8 10-5l3 5z" fill="#4b3128"/>
+  <path d="M-4-43v20M10-43l4 20" stroke="#f2b632" stroke-width="2"/>
+  <path d="M-43-14h5m78-3h8" stroke="#fff2bb" stroke-width="3" stroke-linecap="round"/>
+  ${wheel(-29)}${wheel(30)}
+</g>`;
+}
+
+function routeSvg(l: RouteLayout) {
+  const last = l.stops.length - 1;
+  const stops = l.stops.map(([x, y], i) => `<circle class="viagem__ponto visitado${i === last ? ' viagem__ponto--fim' : ''}" data-ponto cx="${x}" cy="${y}" r="${i === last ? 9 : 6}"/>`).join('');
+  const names = l.stops.map(([, , lx, ly], i) => `<text class="viagem__nome${i === last ? ' viagem__nome--fim' : ''}" x="${lx}" y="${ly}" text-anchor="${l.anchor}">${esc(ROUTE_NAMES[i])}</text>`).join('');
+  const badges = l.badges
+    .map(([cx, y, w], i) => `<rect class="viagem__placa" x="${cx - w / 2}" y="${y}" width="${w}" height="30" rx="15"/><text class="viagem__estrada" x="${cx}" y="${y + 20}" text-anchor="middle">${esc(ROUTE_ROADS[i])}</text>`)
+    .join('');
+  const [dx, dy, step] = l.dest;
+  const dest = ROUTE_DEST.map((t, i) => `<text class="viagem__sub" x="${dx}" y="${dy + i * step}" text-anchor="${l.anchor}">${esc(t)}</text>`).join('');
+  return `<svg class="viagem__mapa viagem__mapa--${l.cls}" data-viagem-mapa data-tilt="${l.tilt}" viewBox="0 ${l.y0} ${l.w} ${l.h - l.y0}" aria-hidden="true" focusable="false">
+  <g class="viagem__relevo">${l.contours.map((d) => `<path d="${d}"/>`).join('')}</g>
+  <path class="viagem__estrada-base" d="${l.path}"/>
+  <path class="viagem__estrada-faixa" d="${l.path}"/>
+  <path class="viagem__feito" data-route-path d="${l.path}"/>
+  ${stops}
+  ${familyCar(l)}
+  ${badges}${names}${dest}
+</svg>`;
+}
+
+async function routeMap() {
+  const steps = [
+    `Saída de ${ROUTE_NAMES[0]} pela ${ROUTE_ROADS[0].replace(' · ', ', Rodovia ')}`,
+    `${ROUTE_NAMES[1]}`,
+    `${ROUTE_NAMES[2]}`,
+    `${ROUTE_NAMES[3]}: seguir pela ${ROUTE_ROADS[1].replace(' · ', ', Rodovia ')}`,
+    `${ROUTE_NAMES[4]}: ${site.address.street}, ${site.address.district}, ${site.address.city}/${site.address.region}`,
+  ];
+  return `<div class="viagem" data-viagem>
+  <header class="viagem__topo">
+    <p class="viagem__selo">${esc(site.name)} · ${site.address.city}/${site.address.region}</p>
+    <h3 class="viagem__titulo">Como chegar ao Sítio do Boris</h3>
+    <p class="viagem__apoio">De São Paulo a Pinhalzinho pela Fernão Dias</p>
+  </header>
+  ${ROUTE_LAYOUTS.map(routeSvg).join('\n  ')}
+  <ol class="sr">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+  <footer class="viagem__base">
+    <span class="viagem__links"><a href="${esc(links.waze)}" target="_blank" rel="noopener">${await icon('navigation', 'ico ico--sm')}Abrir no Waze</a><a href="${esc(links.maps)}" target="_blank" rel="noopener">${await icon('map-pin', 'ico ico--sm')}Abrir no Google Maps</a></span>
+    <span class="viagem__aviso">Rota ilustrativa · Sem escala</span>
+  </footer>
+</div>`;
 }
 
 function nap() {
@@ -232,7 +361,7 @@ const components: Record<string, Comp> = {
   gallery: gallery_,
   nap,
   reviews: reviews_,
-  'reviews-count': () => String(googleReviewsCount),
+  'route-map': routeMap,
 };
 
 const parseAttrs = (s: string) => {
@@ -251,7 +380,10 @@ export async function renderComponents(html: string): Promise<string> {
     .replace(/\{\{waze\}\}/g, esc(links.waze))
     .replace(/\{\{address\}\}/g, esc(fullAddress))
     .replace(/\{\{instagram\}\}/g, site.instagram)
-    .replace(/\{\{review\}\}/g, site.googleReview)
+    .replace(/\{\{review\}\}/g, esc(google.writeUrl))
+    .replace(/\{\{reviews-url\}\}/g, esc(google.reviewsUrl))
+    .replace(/\{\{rating\}\}/g, google.rating)
+    .replace(/\{\{reviews-count\}\}/g, String(google.count))
     .replace(/\{\{year\}\}/g, String(new Date().getFullYear()));
   // Título do hero: cada palavra num <span> para a entrada orquestrada (feito no build: sem piscar)
   html = html.replace(/(<span class="hero__frase" data-split>)([^<]+)(<\/span>)/, (_m, a: string, t: string, b: string) =>

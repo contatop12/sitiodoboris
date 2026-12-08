@@ -1,4 +1,4 @@
-/** Cabeçalho, menu, animações de rolagem, rota SP → sítio, faixa de fotos, mapa e WhatsApp flutuante. */
+/** Cabeçalho, menu, animações de rolagem, mapa "Como chegar", faixa de fotos, mapa e WhatsApp flutuante. */
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
@@ -115,28 +115,65 @@ export function parallax() {
   });
 }
 
-/** Rota São Paulo → sítio: a linha amarela e o carrinho avançam conforme a faixa atravessa a tela */
+/**
+ * Como chegar: o carro da família anda pela rota conforme a rolagem (e volta quando a página sobe).
+ * O SVG já vem completo do build (carro no destino), que é o estado sem JS e com movimento reduzido.
+ * Não prende a rolagem: o trajeto começa quando o mapa aparece e termina com ele ainda inteiro na tela.
+ */
 export function route() {
-  const sec = $('[data-route]');
-  const path = $<SVGPathElement>('[data-route-path]', sec ?? document);
-  const car = $<SVGGElement>('[data-route-car]', sec ?? document);
-  if (!sec || !path || !car) return;
-  const len = path.getTotalLength();
-  const place = (p: number) => {
-    sec.style.setProperty('--p', p.toFixed(4));
-    const pt = path.getPointAtLength(len * p);
-    car.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+  const box = $('[data-viagem]');
+  if (!box || reduced) return;
+  type RouteMap = { path: SVGPathElement; car: SVGGElement; wheels: SVGGElement[]; len: number; scale: number; tilt: boolean; stops: { el: Element; at: number }[] };
+  const maps = new Map<SVGSVGElement, RouteMap>();
+  const setup = (svg: SVGSVGElement): RouteMap => {
+    const path = $<SVGPathElement>('[data-route-path]', svg)!;
+    const car = $<SVGGElement>('[data-car]', svg)!;
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = `${len} ${len}`;
+    // Posição de cada marcador no caminho (0–1), pela menor distância
+    const samples = Array.from({ length: 401 }, (_, i) => path.getPointAtLength((len * i) / 400));
+    const stops = $$<SVGCircleElement>('[data-ponto]', svg).map((el) => {
+      const x = el.cx.baseVal.value, y = el.cy.baseVal.value;
+      let best = Infinity, at = 0;
+      samples.forEach((p, i) => {
+        const d = (p.x - x) ** 2 + (p.y - y) ** 2;
+        if (d < best) (best = d), (at = i / 400);
+      });
+      return { el, at };
+    });
+    const m = { path, car, len, stops, wheels: $$<SVGGElement>('[data-roda]', car), scale: Number(car.dataset.scale) || 1, tilt: svg.dataset.tilt === 'true' };
+    maps.set(svg, m);
+    return m;
   };
-  if (reduced) return place(1);
-  place(0);
+  const draw = (m: RouteMap, p: number) => {
+    const t = m.len * p;
+    const pt = m.path.getPointAtLength(t);
+    let angle = 0;
+    if (m.tilt) {
+      // inclinação pela tangente média num trecho curto: acompanha as curvas sem tremer
+      const a = m.path.getPointAtLength(Math.max(0, t - 16));
+      const b = m.path.getPointAtLength(Math.min(m.len, t + 16));
+      angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+    }
+    const bump = p > 0 && p < 1 ? Math.sin(t / 7) * 0.7 : 0;
+    m.car.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${(pt.y - 4 + bump).toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${m.scale})`);
+    m.path.style.strokeDashoffset = (m.len - t).toFixed(1);
+    const spin = ((t / (9 * m.scale)) * 180) / Math.PI;
+    m.wheels.forEach((w) => w.setAttribute('transform', `rotate(${(spin % 360).toFixed(0)})`));
+    m.stops.forEach((s) => s.el.classList.toggle('visitado', p >= s.at - 0.004));
+  };
+  const topo = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-h')) || 76;
   const update = () => {
-    const r = sec.getBoundingClientRect();
-    const vh = innerHeight;
-    // 0 quando o topo da faixa entra pela base da tela; 1 quando o meio dela passa do terço superior
-    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75 + r.height * 0.25)));
-    place(p);
+    const svg = $$<SVGSVGElement>('[data-viagem-mapa]', box).find((s) => s.getBoundingClientRect().width > 0);
+    if (!svg) return;
+    const m = maps.get(svg) ?? setup(svg);
+    const r = svg.getBoundingClientRect();
+    const end = topo() + 16; // fim: topo do mapa logo abaixo do cabeçalho, mapa inteiro visível
+    const start = Math.max(innerHeight - r.height * 0.55, end + 260); // início: pouco mais da metade do mapa na tela
+    draw(m, Math.min(1, Math.max(0, (start - r.top) / (start - end))));
   };
   onScroll.push(update);
+  addEventListener('resize', update, { passive: true });
   update();
 }
 

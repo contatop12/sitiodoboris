@@ -22,8 +22,6 @@ export const site = {
   geo: { lat: -22.7508659, lng: -46.5596466 },
   instagram: 'https://www.instagram.com/sitiodoboris/',
   instagramHandle: '@sitiodoboris',
-  googleReview: 'https://share.google/FkYukx2KSbUXT8Qvx',
-  googleRating: '4,7',
   area: '3.200 m²',
   capacity: 14,
   distanceKm: 113,
@@ -208,38 +206,56 @@ export const galleryLabels: Record<string, { label: string; alt: string; group: 
 };
 
 /**
- * Avaliações reais do Google (perfil "SITIO DO BORIS"), copiadas sem edição em dez/2026.
- * Ano aproximado a partir da data relativa do Google. Não vão para o JSON-LD: o Google não aceita
- * marcação de avaliações vindas de outra plataforma (só exibimos no HTML, com link para o perfil).
- * photos: fotos que a pessoa anexou à avaliação (src/assets/img/avaliacoes), abertas no lightbox.
+ * Perfil do sítio no Google: nota e total usados no selo do hero, na seção #avaliacoes e no llms.txt.
+ * Fonte única: atualize aqui quando o total mudar. Conferido no perfil em 08/12/2026.
  */
-export const googleReviewsCount = 69;
-export type Review = { name: string; year: number; guide: boolean; photos?: string[]; text: string };
+const placeId = 'ChIJXwW0qM02yZQR3EU-UkA0eK0';
+export const google = {
+  rating: '4,7',
+  count: 69,
+  checked: '2026-12-08',
+  placeId,
+  /** Abre a lista de avaliações do perfil */
+  reviewsUrl: `https://search.google.com/local/reviews?placeid=${placeId}`,
+  /** Abre a janela para escrever uma avaliação */
+  writeUrl: `https://search.google.com/local/writereview?placeid=${placeId}`,
+};
+
+/**
+ * Relatos na home (nesta ordem). Copiados do perfil no Google e conferidos em 08/12/2026.
+ * - text: avaliação completa, sem edição (vai para o llms-full.txt)
+ * - excerpt: trecho exibido no card; cortes marcados com (…)
+ * - photos: fotos que a própria pessoa publicou na avaliação (arquivos em src/assets/img/avaliacoes).
+ *   Para incluir uma foto: { src: 'avaliacoes/nome-01.jpg', alt: 'descrição da cena' }.
+ * Não vão para o JSON-LD: o Google não aceita marcação de avaliações vindas de outra plataforma.
+ */
+export type ReviewPhoto = { src: string; alt: string };
+export type Review = { name: string; stars: number; text: string; excerpt: string; photos: ReviewPhoto[] };
 export const reviews: Review[] = [
   {
-    name: 'Sara Porto', year: 2025, guide: false,
-    text: 'O sítio é perfeito! Eu e minha família alugamos com frequência já faz uns 8 anos. A vista é incrível, quartos bons, sempre muito limpa, organizada e segura, a casa é equipada com bons itens de cozinha eles sempre estão fazendo melhorias e a cada reserva que fazemos está cada vez melhor. O proprietário é super simpático e educado. O melhor lugar para passar com a família e amigos ❤️',
-  },
-  {
-    name: 'Jether Albuquerque', year: 2023, guide: true,
-    photos: ['avaliacoes/jether-01.jpg', 'avaliacoes/jether-02.jpg', 'avaliacoes/jether-03.jpg', 'avaliacoes/jether-04.jpg'],
-    text: 'Lugar maravilhoso, tudo muito limpo, ambiente familiar. Cozinha de primeira. Qualquer elogio ainda é pouco para descrever. Já estive duas vezes, é um lugar que te chama a voltar novamente. O Bóris é muito gente, te dá toda atenção, de forma que você se sente em casa.',
-  },
-  {
-    name: 'Fabiana Giovanetti', year: 2024, guide: false,
-    text: 'Local ótimo, casa super bonita e arrumada! Tudo estava bem limpo quando chegamos! Anfitrião super atencioso, nos deu dicas de onde comprar coisas na região e tirou todas as nossas dúvidas durante a estadia! Já estou com a volta confirmada rsrs! Super indico.',
-  },
-  {
-    name: 'Karinny Tezolin', year: 2023, guide: false,
-    photos: ['avaliacoes/karinny-01.jpg', 'avaliacoes/karinny-02.jpg', 'avaliacoes/karinny-03.jpg', 'avaliacoes/karinny-04.jpg', 'avaliacoes/karinny-05.jpg'],
+    name: 'Karinny Tezolin',
+    stars: 5,
     text: 'Estar neste lugar para mim é incrível. É uma mistura de aconchego, rústico, bom gosto e natureza. Tomamos café assistindo o nascer do Sol da cozinha, então não precisa mas falar nada, né?! Rsrsrs O Bóris nós faz nós sentir em casa, mesmo. É uma simpatia em pessoa. Só tenho a agradecer, por ter um lugar tão maravilhoso, para recarregar as energias 🤗',
+    excerpt: 'Estar neste lugar para mim é incrível. É uma mistura de aconchego, rústico, bom gosto e natureza. Tomamos café assistindo o nascer do Sol da cozinha (…) Só tenho a agradecer, por ter um lugar tão maravilhoso, para recarregar as energias 🤗',
+    photos: [
+      { src: 'avaliacoes/karinny-03.jpg', alt: 'Sol nascendo atrás dos morros, visto do gramado do Sítio do Boris' },
+      { src: 'avaliacoes/karinny-02.jpg', alt: 'Céu laranja do amanhecer atrás das palmeiras e dos telhados do sítio' },
+      { src: 'avaliacoes/karinny-01.jpg', alt: 'Hóspede contra a luz diante das janelas de vidro, com vista para o jardim pela manhã' },
+      { src: 'avaliacoes/karinny-05.jpg', alt: 'Placa de madeira com o nome Sítio do Boris entre flores' },
+    ],
   },
   {
-    name: 'Cici Gi', year: 2021, guide: false,
-    text: 'Lugar maravilhoso, super aconchegante com riqueza de detalhes e decoração para todos se sentirem em casa. Bem estruturada com todos os acessórios necessários de cozinha . Super recomendo... já pensando nas próximas estadias 🥰',
+    name: 'Sara Porto',
+    stars: 5,
+    text: 'O sítio é perfeito! Eu e minha família alugamos com frequência já faz uns 8 anos. A vista é incrível, quartos bons, sempre muito limpa, organizada e segura, a casa é equipada com bons itens de cozinha eles sempre estão fazendo melhorias e a cada reserva que fazemos está cada vez melhor. O proprietário é super simpático e educado. O melhor lugar para passar com a família e amigos',
+    excerpt: 'O sítio é perfeito! Eu e minha família alugamos com frequência já faz uns 8 anos. A vista é incrível, quartos bons, sempre muito limpa, organizada e segura (…) O proprietário é super simpático e educado.',
+    photos: [],
   },
   {
-    name: 'Claudia Luciano', year: 2021, guide: false,
-    text: 'Excelente sítio. Vista maravilhosa e muito espaço além de ser bem equipado. O Sr Boris é muito simpático e prestativo.',
+    name: 'Fabiana Giovanetti',
+    stars: 5,
+    text: 'Local ótimo, casa super bonita e arrumada! Tudo estava bem limpo quando chegamos! Anfitrião super atencioso, nos deu dicas de onde comprar coisas na região e tirou todas as nossas dúvidas durante a estadia! Já estou com a volta confirmada rsrs! Super indico.',
+    excerpt: 'Local ótimo, casa super bonita e arrumada! Tudo estava bem limpo quando chegamos! Anfitrião super atencioso, nos deu dicas de onde comprar coisas na região e tirou todas as nossas dúvidas durante a estadia! (…) Super indico.',
+    photos: [],
   },
 ];
