@@ -7,7 +7,8 @@
   "name": "sitiodoboris-www",
   "compatibility_date": "2026-11-04",
   "main": "./worker/www.ts",
-  "routes": [{ "pattern": "www.sitiodoboris.com.br", "custom_domain": true }],
+  // Só vale com o registro DNS do www com proxy (nuvem laranja); sem proxy o www vai direto à hospedagem antiga.
+  "routes": [{ "pattern": "www.sitiodoboris.com.br/*", "zone_name": "sitiodoboris.com.br" }],
   "workers_dev": false,
   "preview_urls": false
 }
