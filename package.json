@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "cf:dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "deploy:www": "wrangler deploy -c wrangler.www.jsonc",
     "deploy:check": "wrangler deploy --dry-run && npm run check",
     "import:original": "node tools/import-original.mjs"
   },

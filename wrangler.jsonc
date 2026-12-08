@@ -27,8 +27,11 @@
     "not_found_handling": "404-page"
   },
 
+  // Domínio próprio (zona sitiodoboris.com.br na mesma conta). O www vai para o Worker sitiodoboris-www
+  // (wrangler.www.jsonc), que só redireciona 301 para cá. Ver "Domínio" no README.
+  "routes": [{ "pattern": "sitiodoboris.com.br", "custom_domain": true }],
+
   // URL de teste <nome>.<subdominio>.workers.dev (com X-Robots-Tag: noindex via _headers).
-  // Domínio próprio: ver "Apontar o domínio" no README.
   "workers_dev": true,
   "preview_urls": true
 }
