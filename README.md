@@ -77,13 +77,15 @@ URLs antigas do WordPress (`/2020/...`, `/category/...`, `/author/...`, sitemaps
 
 ## Domínio
 
-- `sitiodoboris.com.br` é domínio personalizado do Worker `sitiodoboris` (`routes` em `wrangler.jsonc`; o deploy cria o registro DNS).
-- `www.sitiodoboris.com.br` aponta para o Worker `sitiodoboris-www` (`wrangler.www.jsonc` + `worker/www.ts`), que só redireciona 301
-  para o domínio sem www. Publicar com `npm run deploy:www` (só quando mudar).
+- `sitiodoboris.com.br/*` é rota do Worker `sitiodoboris` (`routes` em `wrangler.jsonc`). O registro A do domínio (proxy ligado)
+  ainda aponta para a hospedagem antiga, mas a rota atende todas as requisições antes dela. O token OAuth do wrangler não edita DNS;
+  por isso rota e não domínio personalizado.
+- `www.sitiodoboris.com.br/*` é rota do Worker `sitiodoboris-www` (`wrangler.www.jsonc` + `worker/www.ts`), que só redireciona 301
+  para o domínio sem www. Só funciona com o registro do www com proxy ligado (nuvem laranja). Publicar com `npm run deploy:www`.
 - E-mail continua na hospedagem antiga (MX `_dc-mx…`, `mail.` e `webmail.` → 2.24.68.90); esses registros não são do site.
   Por isso o HSTS não usa `includeSubDomains` (o webmail não tem HTTPS válido).
-- Voltar ao WordPress (emergência): remover os domínios personalizados no painel do Worker e recriar no DNS
-  `A sitiodoboris.com.br 2.24.68.90` (proxy ligado) e `A www 2.24.68.90`.
+- Voltar ao WordPress (emergência): apagar as rotas em Workers → sitiodoboris / sitiodoboris-www → Domínios e rotas.
+  O DNS continua apontando para 2.24.68.90.
 
 ---
 Desenvolvido por [P12 Digital](https://p12digital.com.br/).
