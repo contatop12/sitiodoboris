@@ -2,6 +2,8 @@
  * Worker do Sítio do Boris: só trata POST /api/lead (pedido de orçamento → webhook do n8n → planilha).
  * Todo o resto vai direto para os arquivos estáticos (run_worker_first = ["/api/*"]), com _headers e _redirects.
  */
+import { telefoneBrasileiro, temLink } from './antispam.ts';
+
 interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   LEAD_WEBHOOK_URL?: string;
@@ -49,7 +51,8 @@ async function lead(req: Request, env: Env, ctx: Ctx): Promise<Response> {
 
   const nome = str(b.nome, 200);
   const telefone = str(b.telefone, 40);
-  if (nome.length < 2 || telefone.replace(/\D/g, '').length < 10) return json({ ok: false, erro: 'Informe nome e telefone com DDD' }, 422);
+  if (nome.length < 2) return json({ ok: false, erro: 'Informe nome e telefone com DDD' }, 422);
+  if (!telefoneBrasileiro(telefone)) return json({ ok: false, erro: 'Informe um telefone válido, com DDD' }, 422);
 
   const utm: Record<string, string> = {};
   const u = b.utm && typeof b.utm === 'object' ? (b.utm as Record<string, unknown>) : {};
@@ -58,6 +61,12 @@ async function lead(req: Request, env: Env, ctx: Ctx): Promise<Response> {
   const campos: Record<string, string> = {};
   const c = b.campos && typeof b.campos === 'object' ? (b.campos as Record<string, unknown>) : {};
   for (const k of CAMPOS) { const v = str(c[k], 2000); if (v) campos[k] = v; }
+
+  // Link no nome ou nas observações é spam (hóspede não manda link pelo formulário): mesmo "ok" das outras armadilhas.
+  if (temLink([nome, ...Object.values(campos)].join(' | '))) {
+    console.warn('[lead] descartado: link no texto');
+    return json({ ok: true });
+  }
 
   const formulario = FORMULARIOS.includes(str(b.formulario, 40)) ? str(b.formulario, 40) : 'orcamento';
   const payload = JSON.stringify({

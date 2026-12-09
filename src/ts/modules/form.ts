@@ -1,4 +1,5 @@
 import { getAttribution } from './attribution.ts';
+import { telefoneBrasileiro } from '../../../worker/antispam.ts';
 
 /** Formulário de orçamento → registra o pedido (POST /api/lead) e abre a mensagem pronta no WhatsApp. */
 const WA = '5511992127031';
@@ -37,7 +38,7 @@ export function waForm() {
     const cr = Number(f('criancas').value || 0);
     const tel = f('telefone').value.trim();
     if (!nome) return fail('Escreva seu nome para o anfitrião saber com quem fala.', f('nome'));
-    if (tel.replace(/D/g, '').length < 10) return fail('Informe seu WhatsApp com DDD, para o anfitrião responder.', f('telefone'));
+    if (!telefoneBrasileiro(tel)) return fail('Confira o WhatsApp: informe DDD + número válido, para o anfitrião responder.', f('telefone'));
     if (!ent) return fail('Escolha a data de entrada.', f('entrada'));
     if (!sai || sai <= ent) return fail('A data de saída precisa ser depois da entrada.', f('saida'));
     if (ad < 1) return fail('Informe pelo menos 1 adulto.', f('adultos'));
